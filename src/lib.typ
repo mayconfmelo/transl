@@ -135,7 +135,7 @@ from this great package.
         
         // Apply show rule to substitute each pattern for its translation
         body = {
-          show re: it => utils.set-case(translated, it.text)
+          show re: it => utils.set-case(translated, it.text, from: from, to: to)
           body
         }
       }

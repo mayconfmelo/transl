@@ -5,13 +5,27 @@
 
 
 // Set text case of result based on expr
-#let set-case(result, expr) = {
+#let set-case(result, expr, from: none, to: none) = {
+  import "@preview/text-case:0.1.0": detect-case, convert
+  
+  assert.ne(from, none, message: "transl: no 'from' language retrieved")
+  assert.ne(to, none, message: "transl: no 'to' language retrieved")
+  
+  if from == auto {from = "en"}
+  
+  let mode = detect-case(expr, string-case: false, locale: from)
+  
+  return convert(result, mode: mode, locale: to)
+}
+  
+  
+  /*
   let first = expr.first()
 
   if first == lower(first) {_head-tail(result, lower)}
   else if expr == upper(expr) {upper(result)}
   else if first == upper(first) {_head-tail(result, upper)}
-  else {result}
+  else {result}*/
 }
 
 
@@ -52,7 +66,7 @@
         if has.key(args, key) {args.at(key)} else {m.text}
       })
       
-    if not showing {result = set-case(result, expr)}
+    if not showing {result = set-case(result, expr, from: from, to: to)}
     
     return result
   }
@@ -74,7 +88,7 @@
           if has.key(args, key) {args.at(key)} else {m.text}
         })
         
-      if not showing {result = set-case(result, expr)}
+      if not showing {result = set-case(result, expr, from: from, to: to)}
       
       return result
     }
