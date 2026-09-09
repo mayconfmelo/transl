@@ -9,7 +9,11 @@ crate-type = ["cdylib"]
 [dependencies]
 ciborium = "0.2.2"
 fluent = "0.17.0"
+fluent-datetime = "0.2.0"
 fluent-syntax = "0.12.0"
+icu_calendar = "2.1"
+icu_time = "2.1"
 serde = { version = "1.0.213", features = ["derive"] }
+typwire = "0.1.0"
 unic-langid = "0.9"
 wasm-minimal-protocol = "0.1.0"

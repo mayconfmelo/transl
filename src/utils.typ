@@ -1,9 +1,3 @@
-// Apply transform to the first character of s, preserving the rest.
-// Uses s.first().len() so the slice index lands on a character boundary
-// even when the first character is multi-byte (e.g. "í", "é", "ñ").
-#let _head-tail(s, transform) = transform(s.first()) + s.slice(s.first().len())
-
-
 // Set text case of result based on expr
 #let set-case(result, expr, from: none, to: none) = {
   import "@preview/text-case:0.1.0": detect-case, convert
@@ -17,26 +11,25 @@
   
   return convert(result, mode: mode, locale: to)
 }
-  
-  
-  /*
-  let first = expr.first()
-
-  if first == lower(first) {_head-tail(result, lower)}
-  else if expr == upper(expr) {upper(result)}
-  else if first == upper(first) {_head-tail(result, upper)}
-  else {result}*/
-}
 
 
 // Retrieve Fluent data using wasm plugin
 #let fluent(get, lang, data, args: (:)) = {
+  import "@preview/typwire:0.1.0"
+
   let wasm = plugin("./plugin.wasm")
   let source = data.at(lang)
-  let config = cbor.encode((source: source, msg-id: get, args: args, lang: lang))
-  
+
+  let config = typwire.cbor.encode((
+    source: source,
+    msg-id: get,
+    args: args,
+    lang: lang,
+  ))
+
   cbor(wasm.get_message(config))
 }
+
 
 
 // Retrieve translation

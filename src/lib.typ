@@ -40,14 +40,14 @@ from this great package.
         standard database (see @database section). |**/
   mode: context(), /// <- context() | str
     /// How to retrieve values: as opaque context or string values. |
-  ..expr /// <- arguments
-    /// Expressions to be translated (pos) and localization arguments (named). |
+  ..args /// <- arguments
+    /// Expressions to be translated (positional) and localization arguments (named). |
 ) = {
   import "utils.typ"
   import "@preview/nexus-tools:0.1.0": storage, has, its
   
-  let args = expr.named()
-  let expr = expr.pos()
+  let expr = args.pos()
+  let args = args.named()
   let showing = if expr != () and type(expr.last()) == content {true} else {false}
   let body = if showing {expr.pop()} else {none}
   
